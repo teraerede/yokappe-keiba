@@ -1270,14 +1270,14 @@
                             <div class="stats-grid-2col">
                                 <div class="stat-box">
                                     <div class="stat-label">的中率</div>
-                                    <div class="stat-value">33.3%</div>
+                                    <div class="stat-value">20.0%</div>
                                 </div>
                                 <div class="stat-box">
                                     <div class="stat-label">回収率</div>
-                                    <div class="stat-value">80.0%</div>
+                                    <div class="stat-value">48.0%</div>
                                 </div>
                             </div>
-                            <div class="honmei-stats-sub">※集計期間: 2026/11/28〜（通算3戦1勝 バンディットAI導入版・再スタート）</div>
+                            <div class="honmei-stats-sub">※集計期間: 2026/11/28〜（通算5戦1勝 バンディットAI導入版・再スタート）</div>
                         </div>
                     </div>
 
@@ -3303,7 +3303,7 @@
                 }, 320);
             }
 
-            function goHome() {
+            function goHome(pushHistory = true) {
                 document.querySelectorAll('.panel').forEach(el => el.classList.remove('active'));
                 document.getElementById('panel-home').classList.add('active');
                 document.querySelectorAll('.race-btn, .sidebar-pickup-btn').forEach(btn => btn.classList.remove('active'));
@@ -3311,10 +3311,13 @@
                     document.getElementById('sidebar').classList.remove('open');
                     document.getElementById('overlay').classList.remove('open');
                 }
+                if (pushHistory) {
+                    history.pushState({ view: 'home' }, '', '#home');
+                }
                 window.scrollTo(0, 0);
             }
 
-            function showPickupPanel(fromSidebar = false) {
+            function showPickupPanel(fromSidebar = false, pushHistory = true) {
                 document.querySelectorAll('.panel').forEach(el => el.classList.remove('active'));
                 document.getElementById('panel-pickup').classList.add('active');
                 document.querySelectorAll('.race-btn').forEach(btn => btn.classList.remove('active'));
@@ -3323,6 +3326,9 @@
                 if (fromSidebar && window.innerWidth < 768) {
                     document.getElementById('sidebar').classList.remove('open');
                     document.getElementById('overlay').classList.remove('open');
+                }
+                if (pushHistory) {
+                    history.pushState({ view: 'pickup' }, '', '#pickup');
                 }
                 window.scrollTo(0, 0);
             }
@@ -3434,13 +3440,14 @@
                 });
             }
 
-            function showRace(raceId, btnEl) {
+            function showRace(raceId, btnEl, pushHistory = true) {
                 document.querySelectorAll('.panel').forEach(el => el.classList.remove('active'));
                 const targetPanel = document.getElementById('panel-' + raceId);
+                if (!targetPanel) return;
                 targetPanel.classList.add('active');
                 renderRaceQuickNav(raceId);
                 animateBars(targetPanel);
-                
+
                 document.querySelectorAll('.race-btn, .sidebar-pickup-btn').forEach(btn => btn.classList.remove('active'));
                 if (btnEl) {
                     btnEl.classList.add('active');
@@ -3448,7 +3455,10 @@
                     const sbRaceBtn = document.querySelector(`.race-btn[data-race-id="${raceId}"]`);
                     if (sbRaceBtn) sbRaceBtn.classList.add('active');
                 }
-                
+
+                if (pushHistory) {
+                    history.pushState({ view: 'race', raceId: raceId }, '', `#race-${raceId}`);
+                }
                 if(window.innerWidth < 768 && btnEl) toggleMenu();
                 window.scrollTo(0, 0);
             }
@@ -3501,6 +3511,20 @@
                 container.innerHTML = html;
             }
 
+            function restoreViewFromState(state) {
+                if (!state || state.view === 'home') {
+                    goHome(false);
+                } else if (state.view === 'pickup') {
+                    showPickupPanel(false, false);
+                } else if (state.view === 'race' && state.raceId) {
+                    showRace(state.raceId, null, false);
+                }
+            }
+
+            window.addEventListener('popstate', (event) => {
+                restoreViewFromState(event.state);
+            });
+
             window.onload = function() {
                 renderPickupList();
 
@@ -3547,6 +3571,23 @@
                     menuHtml += `</details>`;
                 }
                 document.getElementById('sidebar').innerHTML = menuHtml;
+
+                // 初期履歴のセット＆ハッシュ直リンク対応
+                const hash = window.location.hash || '';
+                if (hash === '#pickup') {
+                    history.replaceState({ view: 'pickup' }, '', '#pickup');
+                    showPickupPanel(false, false);
+                } else if (hash.startsWith('#race-')) {
+                    const rId = hash.replace('#race-', '');
+                    if (document.getElementById('panel-' + rId)) {
+                        history.replaceState({ view: 'race', raceId: rId }, '', hash);
+                        showRace(rId, null, false);
+                    } else {
+                        history.replaceState({ view: 'home' }, '', '#home');
+                    }
+                } else {
+                    history.replaceState({ view: 'home' }, '', '#home');
+                }
             };
         </script>
     </body>
