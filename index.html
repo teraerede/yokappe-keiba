@@ -3465,8 +3465,29 @@
 
             function renderPickupList() {
                 const container = document.getElementById('pickup-list-container');
-                const hotRaces = RACE_DATA.filter(r => r.is_hot);
-                const gojappeRaces = RACE_DATA.filter(r => r.is_gojappe);
+
+                // 日付 → 開催場 → レース番号 の順に並べるための比較関数
+                const VENUE_ORDER = ['中山', '中京', '阪神', '東京', '京都', '新潟', '福島', '小倉', '札幌', '函館'];
+                const sortPickupRaces = (list) => {
+                    return [...list].sort((a, b) => {
+                        // 1. 日付（土→日）
+                        const dayDiff = parseDateSortKey(a.date) - parseDateSortKey(b.date);
+                        if (dayDiff !== 0) return dayDiff;
+
+                        // 2. 開催場（中山→中京→阪神... の指定順）
+                        const va = VENUE_ORDER.indexOf(a.venue);
+                        const vb = VENUE_ORDER.indexOf(b.venue);
+                        const orderA = va === -1 ? 99 : va;
+                        const orderB = vb === -1 ? 99 : vb;
+                        if (orderA !== orderB) return orderA - orderB;
+
+                        // 3. レース番号（1R→12R）
+                        return parseInt(a.race_num, 10) - parseInt(b.race_num, 10);
+                    });
+                };
+
+                const hotRaces = sortPickupRaces(RACE_DATA.filter(r => r.is_hot));
+                const gojappeRaces = sortPickupRaces(RACE_DATA.filter(r => r.is_gojappe));
 
                 let html = '';
 
