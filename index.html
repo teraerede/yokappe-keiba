@@ -696,22 +696,34 @@
                 font-size: 0.72rem;
             }
             
-            .x-link-btn {
+            .social-links-row {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px;
+                margin-top: 12px;
+            }
+            .x-link-btn, .yt-link-btn {
                 display: inline-flex;
                 align-items: center;
                 gap: 8px;
-                background-color: #0f1419;
                 color: #ffffff;
                 text-decoration: none;
                 font-weight: 700;
                 font-size: 0.88rem;
                 padding: 10px 20px;
                 border-radius: 9999px;
-                margin-top: 12px;
                 box-shadow: 0 4px 10px rgba(0,0,0,0.15);
                 transition: transform 0.15s, opacity 0.15s;
+                margin-top: 0;
             }
-            .x-link-btn:hover {
+            .x-link-btn {
+                background-color: #0f1419;
+            }
+            .yt-link-btn {
+                background-color: #dc2626;
+            }
+            .x-link-btn:hover, .yt-link-btn:hover {
                 opacity: 0.85;
                 transform: translateY(-2px);
             }
@@ -1343,10 +1355,14 @@
                         <button type="button" class="pickup-cta-btn" onclick="showPickupPanel()">
                             勝負レース・ごじゃっぺ一覧を見る
                         </button>
-                        <br>
-                        <a href="https://x.com/yokappekeiba" target="_blank" rel="noopener noreferrer" class="x-link-btn">
-                            𝕏 公式Xで過去の的中・結果まとめを見る
-                        </a>
+                        <div class="social-links-row">
+                            <a href="https://x.com/yokappekeiba" target="_blank" rel="noopener noreferrer" class="x-link-btn">
+                                𝕏 公式Xで過去の的中・結果まとめを見る
+                            </a>
+                            <a href="https://www.youtube.com/channel/UCcZK85IdlxtEMR_Tkulh7Qg" target="_blank" rel="noopener noreferrer" class="yt-link-btn">
+                                ▶ YouTubeでサイト紹介動画を見る
+                            </a>
+                        </div>
                     </div>
 
                     <div class="instruction">
