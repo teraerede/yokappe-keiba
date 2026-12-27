@@ -7,6 +7,10 @@
         <title>よかっぺ競馬 - AI予測ダッシュボード</title>
         <link rel="icon" href="icon.jpg">
         <link rel="apple-touch-icon" href="icon.jpg">
+
+        <!-- ここにGoogleアドセンスの審査用コードを貼る -->
+        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7538423442324458" crossorigin="anonymous"></script>
+
         <style>
             :root { 
                 --primary: #16a34a;          /* ピーマン・新鮮野菜グリーン */
@@ -215,7 +219,7 @@
                 background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 54'><g transform='rotate(20 22 27)'><path d='M22 14 C19 6 15 4 13 6 C15 8 19 10 21 15 Z M22 14 C22 5 22 2 22 2 C24 5 24 10 23 15 Z M23 14 C25 6 29 4 31 6 C29 8 25 10 23 15 Z' fill='%234ade80' stroke='%2314532d' stroke-width='1.6' stroke-linejoin='round'/><path d='M15 17 Q22 14 29 17 L23.5 49 Q22 52 20.5 49 Z' fill='%23fdba74' stroke='%239a3412' stroke-width='2.4' stroke-linejoin='round'/><path d='M18 25 H23 M20 33 H25' stroke='%239a3412' stroke-width='1.8' stroke-linecap='round'/></g></svg>");
             }
             .race-btn.race-hot .race-name-label {
-                padding-right: 28px; /* 大きくなった人参と文字がｄわらないように余白拡大 */
+                padding-right: 28px; /* 大きくなった人参と文字が被らないように余白拡大 */
             }
 
             /* サイドバーボタン：グレー寄りスレートブルー */
@@ -1218,6 +1222,55 @@
                 box-shadow: 0 0 0 2px rgba(253, 224, 71, 0.55), 0 6px 14px rgba(39, 53, 73, 0.35);
                 z-index: 2;
             }
+            /* フッター（必須ページリンク） */
+            .site-footer {
+                margin-top: 32px;
+                padding: 18px 12px 24px;
+                text-align: center;
+                border-top: 1px solid #dcfce7;
+                font-size: 0.78rem;
+                color: var(--text-muted);
+            }
+            .footer-links {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px 18px;
+                margin-bottom: 10px;
+            }
+            .footer-link-btn {
+                background: none;
+                border: none;
+                color: var(--text-muted);
+                font-size: 0.78rem;
+                font-weight: 700;
+                cursor: pointer;
+                padding: 2px 4px;
+                text-decoration: underline;
+                text-underline-offset: 3px;
+            }
+            .footer-link-btn:hover {
+                color: var(--primary-dark);
+            }
+            .legal-text {
+                font-size: 0.88rem;
+                line-height: 1.75;
+                color: var(--text);
+            }
+            .legal-text h3 {
+                color: var(--primary-dark);
+                font-size: 1rem;
+                margin: 18px 0 8px;
+                border-left: 4px solid var(--primary);
+                padding-left: 8px;
+            }
+            /* 今後のGoogleアドセンス下部バナー用スロット */
+            .ad-bottom-slot {
+                max-width: 820px;
+                margin: 18px auto 0;
+                text-align: center;
+                min-height: 0;
+            }
         </style>
     </head>
     <body>
@@ -1419,18 +1472,6 @@
                             <p style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.5; margin: 0;">
                                 「いやどうも！私が丹精込めて作ったAIです。LightGBMと血統データを掛け合わせ、毎週末のレースを一生懸命予想しています。当たっても外れても、よかっぺよ！」
                             </p>
-                        </div>
-                    </div>
-
-                    <div style="margin-top: 40px; text-align: center;">
-                        <div style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 12px;">開発者のAI参考書籍（スポンサーリンク）</div>
-                        <div style="display: flex; justify-content: center; margin-bottom: 15px;">
-                            <table cellpadding="0" cellspacing="0" border="0" style=" border:1px solid #ccc; width:300px;"><tbody><tr style="border-style:none;"><td style="vertical-align:top; border-style:none; padding:10px; width:108px;"><a href="https://rpx.a8.net/svt/ejp?a8mat=4BGDZ8+C6720I+2HOM+BWGDT&rakuten=y&a8ejpredirect=https%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2Fg00q0724.2bo11c45.g00q0724.2bo12179%2Fa26110578635_4BGDZ8_C6720I_2HOM_BWGDT%3Fpc%3Dhttps%253A%252F%252Fitem.rakuten.co.jp%252Fbook%252F17411932%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252Fbook%252Fi%252F20878095%252F%26rafcid%3Dwsc_i_is_a9f492a7-8ef9-40e2-ab89-4bc43a1ee283" rel="nofollow"><img style="max-width: initial;" border="0" alt="" src="https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/4733/9784262144733_1_2.jpg?_ex=128x128"></a></td><td style="font-size:12px; vertical-align:middle; border-style:none; padding:10px;"><p style="padding:0; margin:0;"><a href="https://rpx.a8.net/svt/ejp?a8mat=4BGDZ8+C6720I+2HOM+BWGDT&rakuten=y&a8ejpredirect=https%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2Fg00q0724.2bo11c45.g00q0724.2bo12179%2Fa26110578635_4BGDZ8_C6720I_2HOM_BWGDT%3Fpc%3Dhttps%253A%252F%252Fitem.rakuten.co.jp%252Fbook%252F17411932%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252Fbook%252Fi%252F20878095%252F%26rafcid%3Dwsc_i_is_a9f492a7-8ef9-40e2-ab89-4bc43a1ee283" rel="nofollow">勝ち馬がわかる 血統の教科書2.0 [ 亀谷 敬正 ]</a></p><p style="color:#666; margin-top:5px; line-height:1.5;">価格:<span style="font-size:14px; color:#C00; font-weight:bold;">2090円</span><br><span style="font-size:10px; font-weight:normal;">(2026/11/5 16:14時点)</span><br><span style="font-weight:bold;">感想(8件)</span></p></td></tr></tbody></table>
-                            <img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=4BGDZ8+C6720I+2HOM+BWGDT" alt="">
-                        </div>
-                        <div style="display: flex; justify-content: center;">
-                            <table cellpadding="0" cellspacing="0" border="0" style=" border:1px solid #ccc; width:300px;"><tbody><tr style="border-style:none;"><td style="vertical-align:top; border-style:none; padding:10px; width:108px;"><a href="https://rpx.a8.net/svt/ejp?a8mat=4BGDZ8+C6720I+2HOM+BWGDT&rakuten=y&a8ejpredirect=https%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2Fg00q0724.2bo11c45.g00q0724.2bo12179%2Fa26110578635_4BGDZ8_C6720I_2HOM_BWGDT%3Fpc%3Dhttps%253A%252F%252Fitem.rakuten.co.jp%252Fbook%252F15937173%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252Fbook%252Fi%252F19645009%252F%26rafcid%3Dwsc_i_is_a9f492a7-8ef9-40e2-ab89-4bc43a1ee283" rel="nofollow"><img style="max-width: initial;" border="0" alt="" src="https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/8605/9784865358605.jpg?_ex=128x128"></a></td><td style="font-size:12px; vertical-align:middle; border-style:none; padding:10px;"><p style="padding:0; margin:0;"><a href="https://rpx.a8.net/svt/ejp?a8mat=4BGDZ8+C6720I+2HOM+BWGDT&rakuten=y&a8ejpredirect=https%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2Fg00q0724.2bo11c45.g00q0724.2bo12179%2Fa26110578635_4BGDZ8_C6720I_2HOM_BWGDT%3Fpc%3Dhttps%253A%252F%252Fitem.rakuten.co.jp%252Fbook%252F15937173%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252Fbook%252Fi%252F19645009%252F%26rafcid%3Dwsc_i_is_a9f492a7-8ef9-40e2-ab89-4bc43a1ee283" rel="nofollow">プロ馬券師たちから学ぶ賢い券種選び 買い方のコツを掴めば回収率は大きく上がる！ [ 競馬王編集部 ]</a></p><p style="color:#666; margin-top:5px; line-height:1.5;">価格:<span style="font-size:14px; color:#C00; font-weight:bold;">2035円</span><br><span style="font-size:10px; font-weight:normal;">(2026/11/5 16:17時点)</span><br><span style="font-weight:bold;">感想(0件)</span></p></td></tr></tbody></table>
-                            <img border="0" width="1" height="1" src="https://www16.a8.net/0.gif?a8mat=4BGDZ8+C6720I+2HOM+BWGDT" alt="">
                         </div>
                     </div>
                 </div>
@@ -2643,6 +2684,71 @@
                 <div id="sim-res-202609050812" class="sim-result"></div>
             </div>
         </div>
+                <!-- 必須ページ：プライバシーポリシー -->
+                <div id="panel-privacy" class="panel">
+                    <div class="race-header">
+                        <div class="race-title">プライバシーポリシー</div>
+                        <button type="button" style="background:#f1f5f9; border:1px solid #cbd5e1; color:#475569; padding:6px 12px; border-radius:999px; font-size:0.8rem; font-weight:700; cursor:pointer;" onclick="goHome()">← ホームへ戻る</button>
+                    </div>
+                    <div class="legal-text">
+                        <h3>広告の配信について</h3>
+                        <p>当サイト（よかっぺ競馬）は、第三者配信の広告サービス「Googleアドセンス」を利用する予定です。広告配信事業者は、ユーザーの興味に応じた広告を表示するためにCookie（クッキー）を使用することがあります。Cookieを無効にする設定およびGoogleアドセンスに関する詳細は、<a href="https://policies.google.com/technologies/ads?hl=ja" target="_blank" rel="noopener noreferrer" style="color:var(--primary-dark);">Googleの広告ポリシーと規約</a>をご覧ください。</p>
+
+                        <h3>アクセス解析ツールについて</h3>
+                        <p>当サイトでは、サイト改善のためアクセス情報（トラフィックデータ）を収集する場合があります。このデータは匿名で収集されており、個人を特定するものではありません。</p>
+
+                        <h3>免責事項</h3>
+                        <p>当サイトに掲載されている競馬予測データ・買い目情報・模擬レースシミュレーションは、独自の統計モデルに基づく参考情報であり、的中や利益を保証するものではありません。馬券の購入はご自身の判断と責任で行ってください。当サイトの情報を利用したことにより生じた損害等について、運営者は一切の責任を負いません。</p>
+
+                        <h3>著作権について</h3>
+                        <p>当サイトに掲載されている文章・デザイン・独自分析データ等の無断転載を禁じます。</p>
+                        <p style="margin-top:16px; color:var(--text-muted); font-size:0.82rem;">制定日：2026年12月26日</p>
+                    </div>
+                </div>
+
+                <!-- 必須ページ：運営者情報 -->
+                <div id="panel-about" class="panel">
+                    <div class="race-header">
+                        <div class="race-title">運営者情報</div>
+                        <button type="button" style="background:#f1f5f9; border:1px solid #cbd5e1; color:#475569; padding:6px 12px; border-radius:999px; font-size:0.8rem; font-weight:700; cursor:pointer;" onclick="goHome()">← ホームへ戻る</button>
+                    </div>
+                    <div class="legal-text">
+                        <p><strong>サイト名：</strong>よかっぺ競馬（https://yokappe-keiba.com）</p>
+                        <p><strong>運営者：</strong>よかっぺ競馬 運営</p>
+                        <p><strong>サイト内容：</strong>LightGBMおよび独自の血統クラスタリングデータ（Word2Vec＋KMeans）を用いた、オッズ非依存の競馬AI予測・バンディット型買い目検証サイトです。過去3年分のウォークフォワード検証および外れ値抜きの透明なデータ開示を方針としています。</p>
+                        <p><strong>公式SNS：</strong><a href="https://x.com/yokappekeiba" target="_blank" rel="noopener noreferrer" style="color:var(--primary-dark);">公式X（Twitter）</a> ／ <a href="https://www.youtube.com/channel/UCcZK85IdlxtEMR_Tkulh7Qg" target="_blank" rel="noopener noreferrer" style="color:var(--primary-dark);">公式YouTube</a></p>
+                    </div>
+                </div>
+
+                <!-- 必須ページ：お問い合わせ -->
+                <div id="panel-contact" class="panel">
+                    <div class="race-header">
+                        <div class="race-title">お問い合わせ</div>
+                        <button type="button" style="background:#f1f5f9; border:1px solid #cbd5e1; color:#475569; padding:6px 12px; border-radius:999px; font-size:0.8rem; font-weight:700; cursor:pointer;" onclick="goHome()">← ホームへ戻る</button>
+                    </div>
+                    <div class="legal-text">
+                        <p>当サイトに関するご質問・不具合のご報告・ご意見等は、以下の公式XアカウントのDM（ダイレクトメッセージ）またはリプライよりお気軽にお問い合わせください。</p>
+                        <div style="margin-top:16px;">
+                            <a href="https://x.com/yokappekeiba" target="_blank" rel="noopener noreferrer" class="x-link-btn">𝕏 公式Xでお問い合わせ（DM）</a>
+                        </div>
+                        <p style="margin-top:14px; font-size:0.82rem; color:var(--text-muted);">※個別レースの買い目相談や投資助言にはお答えできかねます。</p>
+                    </div>
+                </div>
+
+                <!-- 下部広告スロット（アドセンス審査通過後にここへコードを貼る） -->
+                <div id="ad-bottom-container" class="ad-bottom-slot">
+                    <!-- Google AdSense バナー広告コード配置予定地 -->
+                </div>
+
+                <!-- フッター -->
+                <footer class="site-footer">
+                    <div class="footer-links">
+                        <button type="button" class="footer-link-btn" onclick="showInfoPanel('about')">運営者情報</button>
+                        <button type="button" class="footer-link-btn" onclick="showInfoPanel('privacy')">プライバシーポリシー</button>
+                        <button type="button" class="footer-link-btn" onclick="showInfoPanel('contact')">お問い合わせ</button>
+                    </div>
+                    <div>&copy; 2026 よかっぺ競馬</div>
+                </footer>
             </div>
         </div>
         <script>
@@ -2721,6 +2827,22 @@
                 }
                 if (pushHistory) {
                     history.pushState({ view: 'pickup' }, '', '#pickup');
+                }
+                window.scrollTo(0, 0);
+            }
+
+            function showInfoPanel(panelName, pushHistory = true) {
+                document.querySelectorAll('.panel').forEach(el => el.classList.remove('active'));
+                const target = document.getElementById('panel-' + panelName);
+                if (!target) return;
+                target.classList.add('active');
+                document.querySelectorAll('.race-btn, .sidebar-pickup-btn').forEach(btn => btn.classList.remove('active'));
+                if (window.innerWidth < 768) {
+                    document.getElementById('sidebar').classList.remove('open');
+                    document.getElementById('overlay').classList.remove('open');
+                }
+                if (pushHistory) {
+                    history.pushState({ view: panelName }, '', '#' + panelName);
                 }
                 window.scrollTo(0, 0);
             }
@@ -2931,6 +3053,8 @@
                     showPickupPanel(false, false);
                 } else if (state.view === 'race' && state.raceId) {
                     showRace(state.raceId, null, false);
+                } else if (state.view === 'about' || state.view === 'privacy' || state.view === 'contact') {
+                showInfoPanel(state.view, false);
                 }
             }
 
@@ -2998,6 +3122,10 @@
                     } else {
                         history.replaceState({ view: 'home' }, '', '#home');
                     }
+                } else if (hash === '#about' || hash === '#privacy' || hash === '#contact') {
+                    const pName = hash.replace('#', '');
+                    history.replaceState({ view: pName }, '', hash);
+                    showInfoPanel(pName, false);
                 } else {
                     history.replaceState({ view: 'home' }, '', '#home');
                 }
