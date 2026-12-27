@@ -2685,57 +2685,7 @@
                 <div id="sim-res-202609050812" class="sim-result"></div>
             </div>
         </div>
-                <!-- 必須ページ：プライバシーポリシー -->
-                <div id="panel-privacy" class="panel">
-                    <div class="race-header">
-                        <div class="race-title">プライバシーポリシー</div>
-                        <button type="button" style="background:#f1f5f9; border:1px solid #cbd5e1; color:#475569; padding:6px 12px; border-radius:999px; font-size:0.8rem; font-weight:700; cursor:pointer;" onclick="goHome()">← ホームへ戻る</button>
-                    </div>
-                    <div class="legal-text">
-                        <h3>広告の配信について</h3>
-                        <p>当サイト（よかっぺ競馬）は、第三者配信の広告サービス「Googleアドセンス」を利用する予定です。広告配信事業者は、ユーザーの興味に応じた広告を表示するためにCookie（クッキー）を使用することがあります。Cookieを無効にする設定およびGoogleアドセンスに関する詳細は、<a href="https://policies.google.com/technologies/ads?hl=ja" target="_blank" rel="noopener noreferrer" style="color:var(--primary-dark);">Googleの広告ポリシーと規約</a>をご覧ください。</p>
-
-                        <h3>アクセス解析ツールについて</h3>
-                        <p>当サイトでは、サイト改善のためアクセス情報（トラフィックデータ）を収集する場合があります。このデータは匿名で収集されており、個人を特定するものではありません。</p>
-
-                        <h3>免責事項</h3>
-                        <p>当サイトに掲載されている競馬予測データ・買い目情報・模擬レースシミュレーションは、独自の統計モデルに基づく参考情報であり、的中や利益を保証するものではありません。馬券の購入はご自身の判断と責任で行ってください。当サイトの情報を利用したことにより生じた損害等について、運営者は一切の責任を負いません。</p>
-
-                        <h3>著作権について</h3>
-                        <p>当サイトに掲載されている文章・デザイン・独自分析データ等の無断転載を禁じます。</p>
-                        <p style="margin-top:16px; color:var(--text-muted); font-size:0.82rem;">制定日：2026年12月26日</p>
-                    </div>
-                </div>
-
-                <!-- 必須ページ：運営者情報 -->
-                <div id="panel-about" class="panel">
-                    <div class="race-header">
-                        <div class="race-title">運営者情報</div>
-                        <button type="button" style="background:#f1f5f9; border:1px solid #cbd5e1; color:#475569; padding:6px 12px; border-radius:999px; font-size:0.8rem; font-weight:700; cursor:pointer;" onclick="goHome()">← ホームへ戻る</button>
-                    </div>
-                    <div class="legal-text">
-                        <p><strong>サイト名：</strong>よかっぺ競馬（https://yokappe-keiba.com）</p>
-                        <p><strong>運営者：</strong>よかっぺ競馬 運営</p>
-                        <p><strong>サイト内容：</strong>LightGBMおよび独自の血統クラスタリングデータ（Word2Vec＋KMeans）を用いた、オッズ非依存の競馬AI予測・バンディット型買い目検証サイトです。過去3年分のウォークフォワード検証および外れ値抜きの透明なデータ開示を方針としています。</p>
-                        <p><strong>公式SNS：</strong><a href="https://x.com/yokappekeiba" target="_blank" rel="noopener noreferrer" style="color:var(--primary-dark);">公式X（Twitter）</a> ／ <a href="https://www.youtube.com/channel/UCcZK85IdlxtEMR_Tkulh7Qg" target="_blank" rel="noopener noreferrer" style="color:var(--primary-dark);">公式YouTube</a></p>
-                    </div>
-                </div>
-
-                <!-- 必須ページ：お問い合わせ -->
-                <div id="panel-contact" class="panel">
-                    <div class="race-header">
-                        <div class="race-title">お問い合わせ</div>
-                        <button type="button" style="background:#f1f5f9; border:1px solid #cbd5e1; color:#475569; padding:6px 12px; border-radius:999px; font-size:0.8rem; font-weight:700; cursor:pointer;" onclick="goHome()">← ホームへ戻る</button>
-                    </div>
-                    <div class="legal-text">
-                        <p>当サイトに関するご質問・不具合のご報告・ご意見等は、以下の公式XアカウントのDM（ダイレクトメッセージ）またはリプライよりお気軽にお問い合わせください。</p>
-                        <div style="margin-top:16px;">
-                            <a href="https://x.com/yokappekeiba" target="_blank" rel="noopener noreferrer" class="x-link-btn">𝕏 公式Xでお問い合わせ（DM）</a>
-                        </div>
-                        <p style="margin-top:14px; font-size:0.82rem; color:var(--text-muted);">※個別レースの買い目相談や投資助言にはお答えできかねます。</p>
-                    </div>
-                </div>
-
+                
                 <!-- 下部広告スロット（アドセンス審査通過後にここへコードを貼る） -->
                 <div id="ad-bottom-container" class="ad-bottom-slot">
                     <!-- Google AdSense バナー広告コード配置予定地 -->
@@ -2744,9 +2694,9 @@
                 <!-- フッター -->
                 <footer class="site-footer">
                     <div class="footer-links">
-                        <button type="button" class="footer-link-btn" onclick="showInfoPanel('about')">運営者情報</button>
-                        <button type="button" class="footer-link-btn" onclick="showInfoPanel('privacy')">プライバシーポリシー</button>
-                        <button type="button" class="footer-link-btn" onclick="showInfoPanel('contact')">お問い合わせ</button>
+                        <a href="about.html" class="footer-link-btn">運営者情報・免責事項</a>
+                        <a href="privacy.html" class="footer-link-btn">プライバシーポリシー</a>
+                        <a href="contact.html" class="footer-link-btn">お問い合わせ</a>
                     </div>
                     <div>&copy; 2026 よかっぺ競馬</div>
                 </footer>
@@ -2832,21 +2782,6 @@
                 window.scrollTo(0, 0);
             }
 
-            function showInfoPanel(panelName, pushHistory = true) {
-                document.querySelectorAll('.panel').forEach(el => el.classList.remove('active'));
-                const target = document.getElementById('panel-' + panelName);
-                if (!target) return;
-                target.classList.add('active');
-                document.querySelectorAll('.race-btn, .sidebar-pickup-btn').forEach(btn => btn.classList.remove('active'));
-                if (window.innerWidth < 768) {
-                    document.getElementById('sidebar').classList.remove('open');
-                    document.getElementById('overlay').classList.remove('open');
-                }
-                if (pushHistory) {
-                    history.pushState({ view: panelName }, '', '#' + panelName);
-                }
-                window.scrollTo(0, 0);
-            }
 
             function parseDateSortKey(s) {
                 const m = (s || '').match(/(\d+)月(\d+)日/);
@@ -3054,8 +2989,6 @@
                     showPickupPanel(false, false);
                 } else if (state.view === 'race' && state.raceId) {
                     showRace(state.raceId, null, false);
-                } else if (state.view === 'about' || state.view === 'privacy' || state.view === 'contact') {
-                showInfoPanel(state.view, false);
                 }
             }
 
@@ -3123,10 +3056,6 @@
                     } else {
                         history.replaceState({ view: 'home' }, '', '#home');
                     }
-                } else if (hash === '#about' || hash === '#privacy' || hash === '#contact') {
-                    const pName = hash.replace('#', '');
-                    history.replaceState({ view: pName }, '', hash);
-                    showInfoPanel(pName, false);
                 } else {
                     history.replaceState({ view: 'home' }, '', '#home');
                 }
