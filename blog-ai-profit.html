@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>競馬AIって本当に儲かるの？「その数字大丈夫？」〇〇で差をつけろ！｜よかっぺ競馬</title>
+    <meta name="description" content="競馬AIは本当に儲かるのか？控除率の壁、バックテストの過学習、データリーク、オッズ変動といった統計的な落とし穴と、負けにくい買い方・AIとの向き合い方をまとめました。">
+    <style>
+        body {
+            margin: 0;
+            padding: 20px 14px 60px;
+            background: #f4fbf4;
+            color: #1e293b;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+            line-height: 1.8;
+        }
+        .article-wrap {
+            max-width: 780px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 28px 22px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.06);
+        }
+        h1 {
+            font-size: 1.45rem;
+            color: #15803d;
+            line-height: 1.4;
+            margin-top: 0;
+            margin-bottom: 12px;
+        }
+        .meta {
+            font-size: 0.84rem;
+            color: #64748b;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #dcfce7;
+            padding-bottom: 12px;
+        }
+        .video-box {
+            position: relative;
+            width: 100%;
+            padding-top: 56.25%;
+            margin: 18px 0 26px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #0f172a;
+        }
+        .video-box iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+        h2 {
+            font-size: 1.18rem;
+            color: #14532d;
+            background: #f0fdf4;
+            border-left: 5px solid #16a34a;
+            padding: 8px 12px;
+            border-radius: 6px;
+            margin: 28px 0 12px;
+        }
+        .point-box {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            border-left: 5px solid #f59e0b;
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin: 16px 0;
+            font-size: 0.95rem;
+        }
+        .back-link {
+            display: inline-block;
+            margin-top: 28px;
+            color: #15803d;
+            font-weight: 800;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+    </style>
+</head>
+<body>
+    <article class="article-wrap">
+        <h1>競馬AIって本当に儲かるの？「その数字大丈夫？」〇〇で差をつけろ！</h1>
+        <div class="meta">投稿日：2026年12月30日 ｜ カテゴリ：AI検証・解説まとめ</div>
+
+        <p>
+            どうも、「よかっぺ競馬」です。今回の動画では、競馬ファンやAI開発者の間でもよく話題になる<strong>「競馬AIって本当に儲かるの？」</strong>というテーマを深掘りしました。
+            SNSなどで見かける「回収率120％！」「的中率80％！」といった数字の裏にどんな落とし穴があるのか、そして実際に競馬AIをどう使いこなせばいいのかをわかりやすくまとめています。
+        </p>
+
+        <!-- ↓ 公開後、YouTubeの共有 ＞ 埋め込む で出るURL（embed/動画ID）に差し替えてください -->
+        <div class="video-box">
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/QSRCQa43aYA?si=N_WyeKBBJP-0uwqF" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+
+        <h2>1. まず避けて通れない「控除率の壁」</h2>
+        <p>
+            競馬で長期的にプラス収支を目指すうえで、最初かつ最大の壁になるのが<strong>控除率（テラ銭）</strong>です。
+            中央競馬（JRA）では、券種にもよりますが売上の約20〜30％が差し引かれるため、何も考えずに全レース買い続けると、試行回数が増えるほど回収率は控除率を引いた70〜80％付近へ収束していきます。
+        </p>
+        <p>
+            どんなに優秀なAIであっても、この「マイナスの期待値」からスタートしているという事実は変わりません。
+        </p>
+
+        <h2>2. 「その数字大丈夫？」バックテストの落とし穴</h2>
+        <p>
+            過去データでシミュレーション（バックテスト）をすると、驚くほど高い回収率が出ることがあります。しかし、その数字をそのまま実戦に持ち込む前に、次の3つの罠に注意する必要があります。
+        </p>
+        <div class="point-box">
+            <strong>よくある3つの落とし穴：</strong><br>
+            ・<strong>過学習（カーブフィッティング）：</strong>過去の特定の結果だけに都合よく当てはめてしまい、未来のレースでは通用しない状態。<br>
+            ・<strong>データリーク：</strong>本来、発走前には分からない情報（確定後のオッズや結果など）が学習データに混ざってしまっている状態。<br>
+            ・<strong>オッズの変動・ブレ：</strong>シミュレーションでは「締切直前の確定オッズ」で買えた前提になっていても、実際は直前でオッズが下がったり、試行回数が少なくたまたま上振れしているだけの場合がある。
+        </div>
+
+        <h2>3. じゃあ、〇〇で差をつけろ！</h2>
+        <p>
+            では、どうすれば競馬AIと上手に付き合えるのか。大切なのは<strong>「全レースに手を出さず、条件を絞って買うこと（選別）」</strong>と、<strong>「オッズや人気とのズレを見ること」</strong>です。
+        </p>
+        <p>
+            よかっぺ競馬のAIが<strong>あえてオッズを使わず</strong>に評価を出しているのも、「みんなと同じ視点で同じ人気馬を買う」だけでは控除率の壁を越えられないからです。
+            AIの評価と世間の人気がズレているレースだけを狙う、混戦のごじゃっぺ枠で穴馬を拾うなど、<strong>「買い方・選び方」で差をつける</strong>ことが重要になります。
+        </p>
+
+        <h2>まとめ：数字に振り回されず、自分の予想と掛け合わせよう</h2>
+        <p>
+            「回収率〇〇％」という派手な数字を見たときは、まず<strong>試行回数や条件、データリークの有無</strong>を冷静にチェックしてみてください。
+            完璧なAIは存在しませんが、統計的な落とし穴を知ったうえで「自分とは違う視点の相棒」として使えば、競馬はもっと面白くなります。これからも検証結果を正直に発信していくので、よろしくお願いします！
+        </p>
+
+        <a href="blog.html" class="back-link">← 検証ブログ・動画まとめ一覧へ戻る</a><br>
+        <a href="index.html" class="back-link" style="margin-top:10px;">← よかっぺ競馬トップページへ戻る</a>
+    </article>
+</body>
+</html>
